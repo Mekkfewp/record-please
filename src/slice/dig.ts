@@ -25,6 +25,26 @@ export const CRATE_SIZE = 5;
 export const DOORS_SHOWN = 3;
 const PASSES_BEFORE_SIDESTEP = 2;
 
+/** The genre id written on each room, when that floor has records of it. Floor 3 is not listed. */
+const ROOM_GENRE: Partial<Record<Floor, string>> = {
+  0: 'punkpostpunkhardcore.synthpop',
+  1: 'punkpostpunkhardcore.postpunk.gothicrock',
+  2: 'punkpostpunkhardcore.indiepop',
+};
+
+/** If this floor has records of the genre on its sign, those are the ones that play. */
+function roomRecords(records: DigRecord[], floor: Floor): DigRecord[] {
+  const genre = ROOM_GENRE[floor];
+  if (!genre) return records;
+  const matched = records.filter((record) => record.genre === genre);
+  if (!matched.length) return records;
+  if (floor === 2) {
+    const closer = matched.filter((record) => record.id !== 'youngmarblegiants-colossalyouth');
+    if (closer.length) return closer;
+  }
+  return matched;
+}
+
 const TIE_BONUS = 3;
 const LUCK = 0.9;
 /** How much a genre's position is worth, by the move being made. */
@@ -158,7 +178,7 @@ export function deal(state: GameState, slice: Slice): Step | null {
   const floors = ([0, 1, 2, 3] as Floor[]).sort((a, b) => Math.abs(a - wanted) - Math.abs(b - wanted) || b - a);
   const kept = keptIds(state);
   for (const floor of floors) {
-    const pool = unseen.filter((r) => slice.floorOf(r) === floor);
+    const pool = roomRecords(unseen.filter((r) => slice.floorOf(r) === floor), floor);
     if (pool.length === 0) continue;
     let top: { record: DigRecord; score: number; tie: Step['tie'] } | null = null;
     for (const record of pool) {

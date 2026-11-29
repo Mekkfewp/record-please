@@ -12,7 +12,7 @@ import './screen.css';
 
 const slice = buildSlice(raw as unknown as RawSlice);
 const FLOOR = ['地面', '地下一层', '地下二层', '地下三层'];
-const TIE: Record<string, string> = { producer: '制作人', label: '厂牌', member: '成员', engineer: '录音', sample: '采样', cover: '翻唱' };
+const TIE: Record<string, string> = { producer: '制作人', label: '厂牌', member: '成员', engineer: '录音', sample: '采样', cover: '翻唱', city: '城市' };
 type Look = 'postpunk' | 'goth' | 'deathrock' | 'hardcore' | 'punk';
 type Pose = 'idle' | 'k1' | 'k2' | 'k3' | 'p1' | 'p2' | 'p3';
 
@@ -96,6 +96,7 @@ function Sleeve({ record, face }: { record: DigRecord; face: RecordFace }) {
           </p>
         </div>
       )}
+      <RecordMark record={record} />
     </div>
   );
 }
@@ -160,15 +161,9 @@ export function SliceApp() {
 
   const playPose = (kind: 'keep' | 'pass') => {
     for (const id of timers.current) window.clearTimeout(id);
-    const frames: Pose[] = kind === 'keep' ? ['k1', 'k2', 'k3'] : ['p1', 'p2', 'p3'];
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (still) {
-      setPose(frames[2]);
-      timers.current = [window.setTimeout(() => setPose('idle'), 500)];
-      return;
-    }
-    timers.current = frames.map((frame, index) => window.setTimeout(() => setPose(frame), index * 220));
-    timers.current.push(window.setTimeout(() => setPose('idle'), 980));
+    setPose(kind === 'keep' ? 'k1' : 'p1');
+    timers.current = [window.setTimeout(() => setPose('idle'), still ? 500 : 1500)];
   };
 
   useEffect(() => {
@@ -204,11 +199,26 @@ export function SliceApp() {
     setState(next);
   };
 
+  const finish = (action: Action, poseKind: 'keep' | 'pass') => {
+    playPose(poseKind);
+    const decided = reduce(state, action, slice);
+    const advanced = decided.step === 'decided' ? reduce(decided, { type: 'next' }, slice) : decided;
+    const dealt = current(advanced);
+    if (advanced.phase !== 'desk' || !dealt) previewPlayer.stop();
+    else if (dealt.recordId !== step?.recordId) {
+      const nextRecord = slice.record(dealt.recordId);
+      if (muted) previewPlayer.stop();
+      else previewPlayer.start(nextRecord.id, nextRecord.apple);
+    }
+    setCopied('');
+    setState(advanced);
+  };
+
   const press = (object: SceneObject, slot?: number) => {
     if (object.action === 'play' && record) previewPlayer.toggle(record.id, record.apple);
-    else if (object.action === 'keep') { playPose('keep'); dispatch({ type: 'keep' }); }
-    else if (object.action === 'pass') { playPose('pass'); dispatch({ type: 'pass' }); }
-    else if (object.action === 'swap' && slot !== undefined) { playPose('keep'); dispatch({ type: 'swap', slot }); }
+    else if (object.action === 'keep') finish({ type: 'keep' }, 'keep');
+    else if (object.action === 'pass') finish({ type: 'pass' }, 'pass');
+    else if (object.action === 'swap' && slot !== undefined) finish({ type: 'swap', slot }, 'keep');
     else if (object.action === 'next') dispatch({ type: 'next' });
     else if (object.action === 'mute') setMuted((value) => !value);
     else if (object.action === 'reshuffle') dispatch({ type: 'reshuffle' });
@@ -223,15 +233,18 @@ export function SliceApp() {
 
   const genreName = scene.shelfMark.at(-1)?.name ?? '';
   const look = lookFor(genreName);
-  const region = record?.country === 'GB' ? 'uk' : scene.phase === 'start' ? 'neutral' : 'us';
+  const region = scene.phase === 'start' || record?.country === 'GB' ? 'uk' : 'us';
   const floorMark = ['G', 'B1', 'B2', 'B3'][scene.floor];
-
-  const stair = <Stair floor={scene.floor} mark={floorMark} />;
+  const canDescend = scene.objects.stack.action === 'next' && step?.decision === 'keep' && scene.floor < 3;
+  const stair = <Stair floor={scene.floor} mark={floorMark} canDescend={canDescend} onDescend={() => { if (canDescend) press(scene.objects.stack); }} />;
 
   return (
     <div className={`slice room-${region} f${scene.floor} look-${scene.phase === 'start' ? 'postpunk' : look}`} data-testid="slice-screen" data-floor={scene.floor} data-phase={scene.phase} data-pose={pose}>
       <p className="slice-live" aria-live="polite">{spoken}</p>
       <div className="booth">
+      <div className="rain" aria-hidden="true">
+        <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
+      </div>
       <div className="street" aria-hidden="true">
         <div className="street-ground">
           <i className="terrace" />
@@ -255,20 +268,19 @@ export function SliceApp() {
             <span className="counter-bar" aria-hidden="true" />
             <Clerk />
             <span className="device device-turntable is-empty" aria-hidden="true" />
-            <div className="doors">
-              {state.doors.map((id) => {
-                const door = slice.record(id);
-                return (
-                  <button key={id} type="button" className="door-record" data-testid="slice-door" aria-label={`《${door.title}》，${door.artist}，${door.year}`} onClick={() => dispatch({ type: 'pick', recordId: id })}>
-                    {door.apple?.artworkUrl && <img src={art(door.apple.artworkUrl, 300)} alt="" />}
-                    <span className="door-name">《{door.title}》</span>
-                  </button>
-                );
-              })}
-            </div>
+            {state.doors.map((id, index) => {
+              const door = slice.record(id);
+              return (
+                <button key={id} type="button" className={index === 0 ? 'sleeve door-record' : 'door-record door-spare'} data-testid="slice-door" aria-label={`《${door.title}》，${door.artist}，${door.year}`} onClick={() => dispatch({ type: 'pick', recordId: id })}>
+                  {door.apple?.artworkUrl && <img src={art(door.apple.artworkUrl, 600)} alt="" />}
+                  {index === 0 && <RecordMark record={door} />}
+                </button>
+              );
+            })}
             <Thing object={scene.objects.supply} testId="slice-supply" onPress={() => press(scene.objects.supply)}>
-              <span className="supply-box" aria-hidden="true" />
+              <span className="crate-wood" aria-hidden="true" />
             </Thing>
+            <span className="shelf-body" aria-hidden="true" />
             {stair}
           </main>
         )}
@@ -305,7 +317,9 @@ export function SliceApp() {
                 </Thing>
               )}
               <Thing object={scene.objects.shelf} testId="slice-shelf" onPress={() => press(scene.objects.shelf)}>
-                <span className="shelf-body" aria-hidden="true" />
+                <span className="shelf-body" aria-hidden="true">
+                  <i /><i /><i /><i /><i /><i /><i />
+                </span>
               </Thing>
               {stair}
             </div>
@@ -339,7 +353,7 @@ export function SliceApp() {
                   <li key={`${item.id}-${index}`} className={stop.decision === 'keep' ? 'kept' : 'passed'} data-floor={stop.floor}>
                     {stop.decision === 'keep' && item.apple?.artworkUrl ? <img src={art(item.apple.artworkUrl, 64)} alt="" /> : <span className="hook" aria-hidden="true" />}
                     <span className="route-record">{item.artist}《{item.title}》</span>
-                    <span className="route-place">{FLOOR[stop.floor]} · {slice.genre(item.genre).name}</span>
+                    <span className="route-place">{FLOOR[stop.floor]} · {slice.genre(item.genre).name}{stop.tie ? ` · ${stop.tie.tie.name}` : ''}</span>
                   </li>
                 );
               })}
@@ -357,12 +371,27 @@ export function SliceApp() {
   );
 }
 
-function Stair({ floor, mark }: { floor: number; mark: string }) {
+function RecordMark({ record }: { record: DigRecord }) {
   return (
-    <button type="button" className={`stair ${floor < 3 ? 'can-go' : ''}`} data-testid="slice-stair" aria-label={FLOOR[floor]}>
-      <span className="stair-mark">{mark}</span>
-      <span className="stair-arrow" />
-      <span className="stair-bulb" />
+    <span className="on-record">
+      <b>{record.artist}</b>
+      <i>{record.title}</i>
+      <em>{record.year}</em>
+    </span>
+  );
+}
+
+function Stair({ floor, mark, canDescend, onDescend }: { floor: number; mark: string; canDescend: boolean; onDescend: () => void }) {
+  return (
+    <button type="button" className={`stair ${canDescend ? 'can-go' : ''}`} data-testid="slice-stair" aria-label={canDescend ? `${mark}，下楼` : FLOOR[floor]} onClick={onDescend}>
+      <span className="stair-flight" aria-hidden="true">
+        <i /><i /><i /><i /><i /><i />
+      </span>
+      <span className="stair-walker" aria-hidden="true">
+        <i className="head" />
+        <i className="torso" />
+        <i className="legs" />
+      </span>
     </button>
   );
 }

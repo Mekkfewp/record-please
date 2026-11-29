@@ -121,6 +121,16 @@
    "id": "punkpostpunkhardcore.punkrock.skatepunk",
    "name": "Skate Punk",
    "parent": "punkpostpunkhardcore.punkrock"
+  },
+  {
+   "id": "punkpostpunkhardcore.synthpop",
+   "name": "Synthpop",
+   "parent": "punkpostpunkhardcore"
+  },
+  {
+   "id": "punkpostpunkhardcore.indiepop",
+   "name": "Indie Pop",
+   "parent": "punkpostpunkhardcore"
   }
  ],
  "records": [
@@ -862,7 +872,6 @@
    "track": "Atrocity Exhibition",
    "genre": "punkpostpunkhardcore.postpunk",
    "tier": 1,
-   "door": true,
    "placed": {
     "by": "wikipedia",
     "term": "post-punk",
@@ -1199,7 +1208,6 @@
    "track": "Spellbound",
    "genre": "punkpostpunkhardcore.postpunk.gothicrock",
    "tier": 1,
-   "door": true,
    "placed": {
     "by": "wikipedia",
     "term": "gothic rock",
@@ -1227,7 +1235,7 @@
    "year": 1985,
    "track": "Black Planet",
    "genre": "punkpostpunkhardcore.postpunk.gothicrock",
-   "tier": 2,
+   "tier": 1,
    "placed": {
     "by": "wikipedia",
     "term": "gothic rock",
@@ -1255,7 +1263,7 @@
    "year": 1988,
    "track": "Endemoniada",
    "genre": "punkpostpunkhardcore.postpunk.gothicrock",
-   "tier": 2,
+   "tier": 1,
    "placed": {
     "by": "wikipedia",
     "term": "gothic rock",
@@ -1283,7 +1291,7 @@
    "year": 1983,
    "track": "The Crack Up",
    "genre": "punkpostpunkhardcore.postpunk.gothicrock",
-   "tier": 3,
+   "tier": 1,
    "placed": {
     "by": "wikipedia",
     "term": "gothic rock",
@@ -1452,7 +1460,6 @@
    "track": "Kill the Poor",
    "genre": "punkpostpunkhardcore.punkrock",
    "tier": 1,
-   "door": true,
    "placed": {
     "by": "musicbrainz",
     "term": "punk",
@@ -1806,7 +1813,186 @@
     "netease": "https://music.163.com/#/search/m/?s=Nervous%20Gender%20Monsters&type=1",
     "qq": "https://y.qq.com/n/ryqq/search?w=Nervous%20Gender%20Monsters&t=song"
    }
+  },
+  {
+   "id": "thehumanleague-dare",
+   "artist": "The Human League",
+   "country": "GB",
+   "title": "Dare",
+   "kind": "album",
+   "year": 1981,
+   "track": "The Things That Dreams Are Made Of",
+   "genre": "punkpostpunkhardcore.synthpop",
+   "tier": 1,
+   "door": true,
+   "placed": {
+    "by": "wikipedia",
+    "term": "synth-pop",
+    "url": "https://en.wikipedia.org/wiki/Dare_(album)"
+   },
+   "apple": {
+    "trackId": 724437759,
+    "collectionId": 724437555,
+    "storefront": "us",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/c6/3a/e7c63a1e-3f97-b686-2627-0e5b9ce7752f/mzaf_14498490068593998308.plus.aac.p.m4a",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/b1/b0/60b1b052-1a98-b1c7-7554-dc68d91da6e7/13UABIM56819.rgb.jpg/100x100bb.jpg",
+    "url": "https://music.apple.com/us/album/724437555?i=724437759"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/search/m/?s=The%20Human%20League%20The%20Things%20That%20Dreams%20Are%20Made%20Of&type=1",
+    "qq": "https://y.qq.com/n/ryqq/search?w=The%20Human%20League%20The%20Things%20That%20Dreams%20Are%20Made%20Of&t=song"
+   }
+  },
+  {
+   "id": "depechemode-musicforthemasses",
+   "artist": "Depeche Mode",
+   "country": "GB",
+   "title": "Music for the Masses",
+   "kind": "album",
+   "year": 1987,
+   "track": "Never Let Me Down Again",
+   "genre": "punkpostpunkhardcore.synthpop",
+   "tier": 1,
+   "door": true,
+   "placed": {
+    "by": "wikipedia",
+    "term": "synth-pop",
+    "url": "https://en.wikipedia.org/wiki/Music_for_the_Masses"
+   },
+   "apple": {
+    "trackId": 665403452,
+    "collectionId": 665403347,
+    "storefront": "us",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/1b/1b/b31b1b60-944f-2af8-0d4e-03dffe78bf87/mzaf_8556523888697468680.plus.aac.p.m4a",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/96/7c/d9/967cd978-049b-766d-f561-2f92569c47fa/0094636010250.jpg/100x100bb.jpg",
+    "url": "https://music.apple.com/us/album/665403347?i=665403452"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/search/m/?s=Depeche%20Mode%20Never%20Let%20Me%20Down%20Again&type=1",
+    "qq": "https://y.qq.com/n/ryqq/search?w=Depeche%20Mode%20Never%20Let%20Me%20Down%20Again&t=song"
+   }
+  },
+  {
+   "id": "softcell-nonstoperoticcabaret",
+   "artist": "Soft Cell",
+   "country": "GB",
+   "title": "Non-Stop Erotic Cabaret",
+   "kind": "album",
+   "year": 1981,
+   "track": "Tainted Love",
+   "genre": "punkpostpunkhardcore.synthpop",
+   "tier": 1,
+   "door": true,
+   "placed": {
+    "by": "wikipedia",
+    "term": "synth-pop",
+    "url": "https://en.wikipedia.org/wiki/Non-Stop_Erotic_Cabaret"
+   },
+   "apple": {
+    "trackId": 1444125516,
+    "collectionId": 1444125350,
+    "storefront": "us",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/cf/23/f1cf23af-7716-2999-1228-12502cb0fc8e/mzaf_1680193091755811046.plus.aac.p.m4a",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6d/cd/aa/6dcdaac7-9940-e928-55d5-cd40919c7588/06UMGIM15681.rgb.jpg/100x100bb.jpg",
+    "url": "https://music.apple.com/us/album/1444125350?i=1444125516"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/search/m/?s=Soft%20Cell%20Tainted%20Love&type=1",
+    "qq": "https://y.qq.com/n/ryqq/search?w=Soft%20Cell%20Tainted%20Love&t=song"
+   }
+  },
+  {
+   "id": "azteccamera-highlandhardrain",
+   "artist": "Aztec Camera",
+   "country": "GB",
+   "title": "High Land, Hard Rain",
+   "kind": "album",
+   "year": 1983,
+   "track": "Oblivious",
+   "genre": "punkpostpunkhardcore.indiepop",
+   "tier": 2,
+   "placed": {
+    "by": "wikipedia",
+    "term": "indie pop",
+    "url": "https://en.wikipedia.org/wiki/High_Land,_Hard_Rain"
+   },
+   "apple": {
+    "trackId": 516579467,
+    "collectionId": 516579353,
+    "storefront": "us",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/9f/38/519f388d-3e49-6403-7b90-1399832f3996/mzaf_12773387514708117520.plus.aac.p.m4a",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/26/e8/f5/26e8f5b3-4359-c2bc-8a98-7615d989c59d/5060041536826_1.jpg/100x100bb.jpg",
+    "url": "https://music.apple.com/us/album/516579353?i=516579467"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/search/m/?s=Aztec%20Camera%20Oblivious&type=1",
+    "qq": "https://y.qq.com/n/ryqq/search?w=Aztec%20Camera%20Oblivious&t=song"
+   }
+  },
+  {
+   "id": "orangejuice-youcanthideyourloveforever",
+   "artist": "Orange Juice",
+   "country": "GB",
+   "title": "You Can't Hide Your Love Forever",
+   "kind": "album",
+   "year": 1982,
+   "track": "Falling and Laughing",
+   "genre": "punkpostpunkhardcore.indiepop",
+   "tier": 2,
+   "placed": {
+    "by": "wikipedia",
+    "term": "indie pop",
+    "url": "https://en.wikipedia.org/wiki/You_Can%27t_Hide_Your_Love_Forever"
+   },
+   "apple": {
+    "trackId": 1183406433,
+    "collectionId": 1183406347,
+    "storefront": "us",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/86/6d/ba866def-3860-0d68-98a2-6fbd0f808002/mzaf_5386606987096235495.plus.aac.p.m4a",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e8/2d/c3/e82dc329-6bd0-5be6-a8ee-fee5a3c0bb11/5054526136441_1.jpg/100x100bb.jpg",
+    "url": "https://music.apple.com/us/album/1183406347?i=1183406433"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/search/m/?s=Orange%20Juice%20Falling%20and%20Laughing&type=1",
+    "qq": "https://y.qq.com/n/ryqq/search?w=Orange%20Juice%20Falling%20and%20Laughing&t=song"
+   }
+  },
+  {
+   "id": "youngmarblegiants-colossalyouth",
+   "artist": "Young Marble Giants",
+   "country": "GB",
+   "title": "Colossal Youth",
+   "kind": "album",
+   "year": 1980,
+   "track": "Searching for Mr Right",
+   "genre": "punkpostpunkhardcore.indiepop",
+   "tier": 2,
+   "placed": {
+    "by": "musicbrainz",
+    "term": "indie pop",
+    "url": "https://musicbrainz.org/release-group/2db1887d-64b4-3868-af26-e6b48654d856"
+   },
+   "apple": {
+    "trackId": 262624285,
+    "collectionId": 262624233,
+    "storefront": "us",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/23/9c/71239cd9-7920-8a2d-d8ff-05c6ca88b418/mzaf_16592711011198259417.plus.aac.p.m4a",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/25/f4/cd/25f4cdd2-3a96-40cc-115b-71b4b3384112/mzi.gvestkgn.tif/100x100bb.jpg",
+    "url": "https://music.apple.com/us/album/262624233?i=262624285"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/search/m/?s=Young%20Marble%20Giants%20Searching%20for%20Mr%20Right&type=1",
+    "qq": "https://y.qq.com/n/ryqq/search?w=Young%20Marble%20Giants%20Searching%20for%20Mr%20Right&t=song"
+   }
   }
  ],
- "ties": []
+ "ties": [
+  {
+   "a": "softcell-nonstoperoticcabaret",
+   "b": "thesistersofmercy-firstandlastandalways",
+   "kind": "city",
+   "name": "利兹",
+   "source": "https://en.wikipedia.org/wiki/F_Club"
+  }
+ ]
 }

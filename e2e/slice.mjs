@@ -1,4 +1,4 @@
-// Plays the 1980s slice at ?slice=1 and leaves the ordinary game alone at /.
+// Plays the 1980s slice at ?slice=1 and leaves the ordinary game alone at ?quick.
 //   node e2e/slice.mjs
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -32,7 +32,7 @@ const bad = (message) => { problems.push(message); console.log('PROBLEM:', messa
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
 page.on('pageerror', (error) => bad(String(error)));
 
-await page.goto(base, { waitUntil: 'load' });
+await page.goto(new URL('?quick', base).href, { waitUntil: 'load' });
 if (await page.locator('[data-testid="slice-screen"]').count()) bad('the ordinary game was replaced');
 if (!(await page.locator('[data-testid="start-screen"]').count())) bad('the ordinary start screen is missing');
 

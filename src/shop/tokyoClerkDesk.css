@@ -1,0 +1,11 @@
+/* Registered to the original 1536 × 1024 cross-section. */
+.tokyo-clerk-cels {
+  position: absolute; left: 33.203125%; top: 61.62109375%; width: 20.182291667%; height: 32.2265625%;
+  overflow: hidden; pointer-events: none;
+}
+.tokyo-clerk-cels img {
+  display: block; width: 400%; height: 400%; max-width: none;
+}
+.tokyo-clerk-request { left: 40.5%; top: 75%; }
+.tokyo-clerk-take.sc-spot { left: 45.2%; top: 84%; }
+.tokyo-clerk-take span { position: absolute; top: 82%; }

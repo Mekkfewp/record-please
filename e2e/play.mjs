@@ -72,7 +72,7 @@ const lines = async (sel) => (await page.innerText(sel)).split('\n').map((s) => 
 // With the sound on every new card starts its preview by itself. The bulk of the games are
 // played with the sound off, so that a run does not ask Apple for hundreds of previews.
 async function start(era, region, { sound = false } = {}) {
-  await page.goto(BASE, { waitUntil: 'load' });
+  await page.goto(new URL('?quick', BASE).href, { waitUntil: 'load' });
   if (!sound) await page.click(tid('mute-toggle-btn'));
   await page.click(tid(`era-${era}`));
   await page.click(tid(`region-${region}`));
@@ -164,7 +164,7 @@ async function checkResult(profile, dealt) {
 }
 
 // ---- 1. Start screen is two rows of buttons and a start button.
-await page.goto(BASE, { waitUntil: 'networkidle' });
+await page.goto(new URL('?quick', BASE).href, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 if (!(await page.evaluate(() => document.fonts.check('18px "Fusion Pixel"')))) bad('pixel font not loaded');
 const startButtons = await page.$$eval('[data-testid="start-screen"] button', (bs) => bs.map((b) => b.textContent.trim()));
@@ -313,7 +313,7 @@ console.log('games played to the end:', games, '| personas seen:', [...personasS
 {
   const phone = await browser.newContext({ viewport: { width: 375, height: 760 }, deviceScaleFactor: 3 });
   const p = await phone.newPage();
-  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.goto(new URL('?quick', BASE).href, { waitUntil: 'networkidle' });
   await p.click(tid('mute-toggle-btn'));
   const overflow = async (where) => { const o = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); if (o > 0) bad(`phone: ${where} overflows by ${o}px`); };
   await overflow('start');

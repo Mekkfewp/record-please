@@ -1,0 +1,122 @@
+.tokyo-listener {
+  position: absolute; pointer-events: none; overflow: hidden;
+  left: 30.46875%; top: 23.828125%; width: 15.29948%; height: 20.89844%;
+}
+.tokyo-listener img { display: block; max-width: none; width: 600%; height: 100%; }
+.tokyo-listener img[data-pose="1"] { transform: translateX(-16.666667%); }
+.tokyo-listener img[data-pose="2"] { transform: translateX(-33.333333%); }
+.tokyo-listener img[data-pose="3"] { transform: translateX(-50%); }
+.tokyo-listener img[data-pose="4"] { transform: translateX(-66.666667%); }
+.tokyo-listener img[data-pose="5"] { transform: translateX(-83.333333%); }
+
+.tokyo-radio-spot { left: 34%; top: 61%; }
+.tokyo-on-air {
+  position: absolute; pointer-events: none; left: 33.8%; top: 56.1%; width: 8.1%; height: 3.1%;
+}
+.tokyo-on-air[data-live=true] { background: #ff9a44a8; mix-blend-mode: multiply; box-shadow: 0 0 5px #ff703e; }
+
+.tokyo-picks button {
+  position:absolute; top:44%; left:35%; transform:translateX(-50%); min-height:44px; min-width:44px; width:13%;
+  border:0; padding:0 2px; color:#241d26; background:transparent; display:grid; justify-items:center; align-content:start;
+}
+.tokyo-picks [data-pick=rap] { left:49%; }
+.tokyo-case { display:block; width:clamp(18px,2.1vw,29px); aspect-ratio:1; border:1px solid #353149;
+  border-left:3px solid #464050; background:#efd9ae; box-shadow:1px 2px #26202e; }
+.tokyo-case img { display:block; width:100%; height:100%; }
+.tokyo-shelf-label { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; padding:0 3px; white-space:nowrap; background:#fff0cb; border:1px solid #827056; font-size:clamp(9px,.85vw,12px); }
+@media (prefers-reduced-motion: reduce) {
+  .tokyo-listener img[data-reaction=vocal] { transform:translateX(-33.333333%); }
+  .tokyo-listener img[data-reaction=rap] { transform:translateX(-83.333333%); }
+  .tokyo-radio-cue { display: none; }
+}
+
+/* Cue cels replace only the sleeve and fader in the painted booth. */
+.tokyo-radio-cue {
+  position: absolute; left: 33.7239583%; top: 65.72265625%; width: 4.4270833%; height: 6.15234375%;
+  overflow: hidden; pointer-events: none;
+  animation: radio-cue-window .8s steps(1, end) forwards;
+}
+.tokyo-radio-cue img {
+  display: block; width: 100%; height: 400%; max-width: none;
+  animation: radio-cue-fader .8s steps(1, end) both;
+}
+@keyframes radio-cue-window { to { visibility: hidden; } }
+@keyframes radio-cue-fader {
+  0% { transform: translateY(0); }
+  13% { transform: translateY(-25%); }
+  38% { transform: translateY(-50%); }
+  72% { transform: translateY(-75%); }
+}
+.tokyo-radio-spot span {
+  position: absolute; right: calc(50% + 6px); top: 50%; transform: translateY(-50%);
+}
+.tokyo-radio-spot span::before {
+  left: auto; right: -6px; top: calc(50% - 4px);
+  border-left: 0; border-right: 1px solid var(--ink);
+}
+
+/* Jewel cases sit in three open slots on the painted first-floor rack. */
+.tokyo-shelf button {
+  position: absolute; top: 92%; left: 37.5%; transform: translate(-50%, -50%);
+  width: 7%; min-width: 44px; min-height: 44px;
+  display: grid; align-content: center; justify-items: center;
+  color: #26212a; background: transparent; border: 0; padding: 0;
+}
+.tokyo-shelf [data-disc=vocal] { left: 50.2%; }
+.tokyo-shelf [data-disc=rap] { left: 62.9%; }
+.tokyo-shelf .tokyo-case {
+  width: clamp(22px, 3.4vw, 48px); transform: skewX(-11deg);
+  box-shadow: 1px 2px 0 #332938;
+  background-image: linear-gradient(140deg, #c77459 57%, #f4cb8f 58%);
+}
+.tokyo-shelf [data-disc=vocal] .tokyo-case { background-image: linear-gradient(140deg, #247478 60%, #ffe6ab 61%); }
+.tokyo-shelf [data-disc=rap] .tokyo-case { background-image: linear-gradient(140deg, #b44c54 61%, #e9af6b 62%); }
+.tokyo-spine {
+  background: #fff4db; border: 1px solid #514548;
+  padding: 0 3px; font-size: clamp(9px, .85vw, 12px); line-height: 1.15;
+}
+.tokyo-shelf button:is(:hover, :focus-visible, [aria-pressed=true]) .tokyo-spine {
+  background: #ffca62; box-shadow: 1px 1px #332938;
+}
+@media (max-width: 370px) {
+  .tokyo-shelf button { left: 36%; }
+  .tokyo-shelf [data-disc=vocal] { left: 51.5%; }
+  .tokyo-shelf [data-disc=rap] { left: 67%; }
+}
+
+/* Seven drawings of the presenter in the existing booth, starting on the original cel. */
+.tokyo-radio-cue[data-gesture=intro] {
+  left: 33.59375%; top: 59.66796875%; width: 7.68229167%; height: 11.03515625%;
+  animation-duration: 1.96s;
+}
+.tokyo-radio-cue[data-gesture=intro] img {
+  width: 200%; height: 400%;
+  animation: radio-intro 1.96s steps(1, end) both;
+}
+@keyframes radio-intro {
+  0% { transform: translate(0, 0); }
+  5% { transform: translate(-50%, 0); }
+  16% { transform: translate(0, -25%); }
+  28% { transform: translate(-50%, -25%); }
+  38% { transform: translate(0, -50%); }
+  66% { transform: translate(-50%, -50%); }
+  81% { transform: translate(0, -75%); }
+  93%, 100% { transform: translate(0, 0); }
+}
+
+.tokyo-picks button[aria-expanded=true] .tokyo-shelf-label { background: #ffcf65; }
+.tokyo-pick-talk {
+  position: absolute; right: 2%; top: 3%; z-index: 3;
+  width: min(52%, 320px); padding: 4px 8px 7px; background: #fff3d7; color: #28232a;
+  border: 1px solid currentColor; box-shadow: 2px 2px #29242c;
+  font-size: clamp(12px, 1.15vw, 16px); line-height: 1.35;
+}
+.tokyo-pick-talk header { display: flex; align-items: center; justify-content: space-between; }
+.tokyo-pick-talk header b { border-left: 3px solid #b63129; padding-left: 5px; }
+.tokyo-pick-talk header button {
+  min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: inherit;
+}
+.tokyo-pick-talk p { margin: 0 0 5px; }
+.tokyo-pick-talk .tokyo-pick-preview {
+  min-height: 34px; padding: 3px 7px; border: 1px solid currentColor; background: #fffaf0; color: inherit;
+}

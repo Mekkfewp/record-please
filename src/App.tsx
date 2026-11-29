@@ -1,4 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense } from 'react';
+import { SoftCellShop } from './shop/SoftCellShop';
 import { SliceApp } from './slice/screen';
 import { Booth } from './components/Booth';
 import { Result } from './components/Result';
@@ -8,9 +10,14 @@ import { ROUNDS, initialState, reduce, type Action } from './engine/game';
 import { previewPlayer } from './engine/previewPlayer';
 import { stampSound } from './engine/stampSound';
 
+const CitySession = lazy(() => import('./shop/CitySession').then(module => ({ default: module.CitySession })));
+
 export default function App() {
-  const slice = new URLSearchParams(window.location.search).has('slice');
-  return slice ? <SliceApp /> : <LiveApp />;
+  const query = new URLSearchParams(window.location.search);
+  if (query.has('slice')) return <SliceApp />;
+  if (query.has('quick')) return <LiveApp />;
+  if (query.has('softcell') || ['dave', 'gloria'].includes(query.get('bag') ?? '')) return <SoftCellShop />;
+  return <Suspense fallback={<p>唱片店开门中…</p>}><CitySession /></Suspense>;
 }
 
 function LiveApp() {

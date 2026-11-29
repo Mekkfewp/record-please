@@ -1,6 +1,8 @@
 # 请出示唱片 Record, Please
 
-A small pixel-style music game. Pick the decade you were born in and where you are from, hear nine records one at a time, keep or skip each, and leave with a playlist and a listener persona.
+首页是 1995 年十二月的东京 Tower Records 涩谷店。从 Flipper’s Guitar《Camera Talk》试听，翻 CD 内页跟小泽健二或小山田圭吾走，在 A/B 槽对听不同录音。纽约 1987 店可翻箱挑片，斯德哥尔摩 2021 店可与顾客交换耳机和听感签。三家分别保存曲目小票，旧版 Soft Cell 路线在 `?softcell`。试听台陈列、人物动作和互动为游戏策展；店史、作品和署名见游戏内资料链接。
+
+The original quick game is at `?quick`. The basement record dig is at `?slice`. In the quick game: Pick the decade you were born in and where you are from, hear nine records one at a time, keep or skip each, and leave with a playlist and a listener persona.
 
 Play it: <https://mekkfewp.github.io/record-please/>
 

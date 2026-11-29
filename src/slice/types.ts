@@ -44,7 +44,7 @@ export interface DigRecord {
 export interface Tie {
   a: string;
   b: string;
-  kind: 'producer' | 'label' | 'member' | 'engineer' | 'sample' | 'cover';
+  kind: 'producer' | 'label' | 'member' | 'engineer' | 'sample' | 'cover' | 'city';
   /** The person, band or label the two records share, as the source writes it. */
   name: string;
   source: string;
